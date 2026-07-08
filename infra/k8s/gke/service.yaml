@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: kind-karthik-db61e3e755-srv
+  namespace: apps-dev
+spec:
+  selector:
+    app: kind-karthik-db61e3e755
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: NodePort

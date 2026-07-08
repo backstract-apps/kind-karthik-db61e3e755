@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: kind-karthik-db61e3e755-scaler
+  namespace: apps-dev
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-2-backstractelb-41e5e3-coll-c325d603be2449ac864ab590ebe662f9/ # e.g. /infallible-naveen-... kind-karthik-db61e3e755/
+  scaleTargetRef:
+    name: kind-karthik-db61e3e755-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: kind-karthik-db61e3e755-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 604800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
